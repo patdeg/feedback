@@ -84,11 +84,10 @@ type ToolFunction struct {
 
 // ChatRequest is the payload sent to the inference API.
 type ChatRequest struct {
-	Model       string        `json:"model"`
-	Messages    []ChatMessage `json:"messages"`
-	Tools       []Tool        `json:"tools,omitempty"`
-	MaxTokens   int           `json:"max_tokens,omitempty"`
-	Temperature float64       `json:"temperature,omitempty"` // Lower (0.2) = more deterministic/factual
+	Model     string        `json:"model"`
+	Messages  []ChatMessage `json:"messages"`
+	Tools     []Tool        `json:"tools,omitempty"`
+	MaxTokens int           `json:"max_tokens,omitempty"`
 }
 
 // ChatResponse parses the API response.
@@ -266,11 +265,10 @@ IMPORTANT:
 // callLLM handles the low-level HTTP networking to the inference provider.
 func (a *LLMAnalyzer) callLLM(ctx context.Context, messages []ChatMessage, tools []Tool) (*ChatResponse, error) {
 	reqBody := ChatRequest{
-		Model:       a.model,
-		Messages:    messages,
-		Tools:       tools,
-		MaxTokens:   4000,
-		Temperature: 0.2, // Low temperature for stability during tool use
+		Model:     a.model,
+		Messages:  messages,
+		Tools:     tools,
+		MaxTokens: 4000,
 	}
 
 	jsonBody, err := json.Marshal(reqBody)

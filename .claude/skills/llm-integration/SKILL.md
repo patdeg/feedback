@@ -17,7 +17,7 @@ The feedback service supports optional LLM-powered features:
 # LLM Analysis (optional)
 LLM_API_KEY=your-api-key
 LLM_BASE_URL=https://api.demeterics.com/chat/v1
-LLM_MODEL=anthropic/claude-haiku-4-5
+LLM_MODEL=anthropic/haiku
 
 # OpenCode Self-Healing (optional)
 OPENCODE_ENABLED=true

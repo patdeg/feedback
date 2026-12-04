@@ -73,8 +73,9 @@ func DefaultConfig() Config {
 		AllowedTypes:  parseAllowedTypes(os.Getenv("SELFHEALING_TYPES")),
 		LLMAPIKey:     os.Getenv("LLM_API_KEY"),
 		LLMBaseURL:    getEnvOrDefault("LLM_BASE_URL", "https://api.demeterics.com/chat/v1"),
-		// Use a model that properly supports function calling via Demeterics
-		LLMModel: getEnvOrDefault("LLM_MODEL", "anthropic/claude-haiku-4-5"),
+		// NOTE: Demeterics /chat does not forward `tools` to Anthropic models,
+		// so analyze mode cannot read files with this default.
+		LLMModel: getEnvOrDefault("LLM_MODEL", "anthropic/haiku"),
 
 		WatchdogEnabled:    os.Getenv("WATCHDOG_ENABLED") != "false",
 		WatchdogModel:      os.Getenv("WATCHDOG_MODEL"),

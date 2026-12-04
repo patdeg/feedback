@@ -169,10 +169,10 @@ Instructions:
 cd "$WORKSPACE"
 
 # Determine the LLM model to use.
-MODEL="${LLM_MODEL:-anthropic/claude-haiku-4-5}"
+MODEL="${LLM_MODEL:-anthropic/haiku}"
 # Ensure a provider prefix, which the tool requires. Match ANY provider, not just
-# groq/ — the old test prefixed "anthropic/claude-haiku-4-5" into the nonexistent
-# "groq/anthropic/claude-haiku-4-5".
+# groq/ — the old test prefixed "anthropic/haiku" into the nonexistent
+# "groq/anthropic/haiku".
 case "$MODEL" in
     */*) ;; # already carries a provider prefix
     *) MODEL="groq/$MODEL" ;;

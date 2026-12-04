@@ -243,8 +243,7 @@ func (w *Watchdog) judgeWithModel(ctx context.Context, transcript string) (Verdi
 			{"role": "system", "content": system},
 			{"role": "user", "content": "AGENT OUTPUT (most recent):\n\n" + transcript},
 		},
-		"max_tokens":  200,
-		"temperature": 0,
+		"max_tokens": 200,
 	})
 	if err != nil {
 		return Verdict{}, err

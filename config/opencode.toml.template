@@ -6,7 +6,7 @@
 
 [llm]
 # Model to use for code generation
-# Examples: anthropic/claude-haiku-4-5, qwen/qwen3-32b, openai/gpt-oss-120b
+# Examples: anthropic/haiku, qwen/qwen3-32b, openai/gpt-oss-120b
 model = "${OPENCODE_MODEL}"
 
 # Provider configuration (populated from LLM_BASE_URL)
